@@ -17,25 +17,77 @@ const overlay = document.querySelector("[data-overlay]");
 const navCloseBtn = document.querySelector("[data-nav-close-btn]");
 const navOpenBtn = document.querySelector("[data-nav-open-btn]");
 const navbarLinks = document.querySelectorAll("[data-nav-link]");
+let navbarScrollPosition = 0;
 
-const navElemArr = [overlay, navCloseBtn, navOpenBtn];
-
-/**
- * close navbar when click on any navbar link
- */
-
-for (let i = 0; i < navbarLinks.length; i++) { navElemArr.push(navbarLinks[i]); }
-
-/**
- * addd event on all elements for toggling navbar
- */
-
-for (let i = 0; i < navElemArr.length; i++) {
-  navElemArr[i].addEventListener("click", function () {
-    elemToggleFunc(navbar);
-    elemToggleFunc(overlay);
-  });
+function openNavbar() {
+  if (!navbar) return;
+  navbarScrollPosition = window.scrollY;
+  navbar.classList.add("active");
+  overlay.classList.add("active");
+  document.body.classList.add("nav-open");
+  document.body.style.position = "fixed";
+  document.body.style.top = "-" + navbarScrollPosition + "px";
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+  navOpenBtn?.setAttribute("aria-expanded", "true");
+  navCloseBtn?.focus();
 }
+
+function closeNavbar(options) {
+  if (!navbar) return;
+  const settings = options || {};
+  navbar.classList.remove("active");
+  overlay.classList.remove("active");
+  document.body.classList.remove("nav-open");
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+  window.scrollTo({ top: navbarScrollPosition, behavior: "auto" });
+  navOpenBtn?.setAttribute("aria-expanded", "false");
+  if (settings.restoreFocus && navOpenBtn) navOpenBtn.focus();
+}
+
+navOpenBtn?.setAttribute("aria-expanded", "false");
+navOpenBtn?.setAttribute("aria-controls", "mobile-navigation");
+navbar?.setAttribute("id", "mobile-navigation");
+
+navOpenBtn?.addEventListener("click", openNavbar);
+navCloseBtn?.addEventListener("click", function () { closeNavbar({ restoreFocus: true }); });
+overlay?.addEventListener("click", function () { closeNavbar({ restoreFocus: true }); });
+
+navbarLinks.forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    closeNavbar();
+    const targetId = link.getAttribute("href");
+    const target = targetId?.startsWith("#") ? document.querySelector(targetId) : null;
+    if (!target) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(function () {
+      if (history.pushState) history.pushState(null, "", targetId);
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }, 30);
+  });
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && navbar?.classList.contains("active")) {
+    closeNavbar({ restoreFocus: true });
+  }
+});
+
+window.addEventListener("resize", function () {
+  if (window.innerWidth >= 992 && navbar?.classList.contains("active")) {
+    closeNavbar();
+  }
+});
 
 
 
@@ -99,7 +151,37 @@ const translations = {
     formName: "तपाईंको नाम", formPhone: "फोन नम्बर", formInterest: "म कसरी सहयोग चाहन्छु",
     formLand: "जग्गा खरिद वा बिक्री", formHouse: "घर खोज वा भाडा", formAdvice: "कागजात तथा सल्लाह", formVisit: "स्थल निरीक्षण बुकिङ",
     formMessage: "सन्देश", sendRequest: "अनुरोध पठाउनुहोस्", quickLinks: "द्रुत लिंक", bookingLink: "बुकिङ",
-    rights: "सर्वाधिकार सुरक्षित"
+    rights: "सर्वाधिकार सुरक्षित",
+    snapshotKicker: "स्थानीय बजार", snapshotTitle: "एक नजरमा S & D सेवा",
+    snapshotText: "सुरुङ्गा र कन्काई आसपासको खरिद, बिक्री, भाडा तथा लगानी सम्बन्धी स्थानिय सहायता।",
+    snapshotStatOne: "सफल परियोजना", snapshotStatTwo: "दिन सेवा",
+    snapshotStatThree: "मुख्य सेवा क्षेत्र", snapshotStatFour: "व्यक्तिगत सहयोग",
+    cornerPlot: "कोर्नर प्लट", investmentPlot: "लगानी स्थल", familyRental: "परिवार आवास",
+    rentAsk: "भाडा/मूल्य माग्नुहोस्",
+    cornerTitle: "आवासीय कोर्नर प्लट", cornerText: "घर निर्माण वा दीर्घकालीन लगानीका लागि उपयुक्त खुला स्थान।",
+    investmentTitle: "सडक छेउको लगानी स्थल", investmentText: "पसल, कार्यालय वा भाडा उद्यमका लागि सहर नजिकको राम्रो स्थान।",
+    familyTitle: "शान्त परिवार आवास", familyText: "पारिवारिक बसोबासका लागि सुविधाजनक पहुँच, शान्त वातावरण र खुला ठाउँ।",
+    dialogCornerTitle: "आवासीय कोर्नर प्लट", dialogCornerText: "राम्रो खुला स्थान तथा निर्माण वा दीर्घकालीन लगानीका लागि सुविधाजनक कोर्नर जग्गा।",
+    dialogInvestmentTitle: "सडक छेउको लगानी स्थल", dialogInvestmentText: "पसल, कार्यालय वा भाडा उद्यमका लागि दृश्यता तथा पहुँच राम्रो भएको स्थान।",
+    dialogFamilyTitle: "शान्त परिवार आवास", dialogFamilyText: "शान्त वातावरण, परिवार मिल्दो सजावट तथा दैनिक सुविधासँग राम्रो पहुँच भएको आवास।",
+    resetSearch: "रिसेट", viewDetails: "विवरण हेर्नुहोस्",
+    areaKicker: "छुट्टै क्षेत्र", areaTitle: "स्थान अनुसार राम्रो विकल्प खोज्नुहोस्", areaAll: "सबै उपलब्ध सम्पत्ति",
+    surungaLabel: "सुरुङ्गा बजार", kankaiLabel: "कन्काई नगरपालिका",
+    areaSurunga: "बसोबास र आवासका लागि", areaKankai: "व्यवसाय र लगानीका लागि",
+    areaCustomLabel: "आफ्नो स्थान चयन गर्नुहोस्", areaCustom: "चाहेको बजेट, स्थान र उद्देश्य भन्नुहोस्",
+    exploreArea: "क्षेत्र हेर्नुहोस्", askForLocation: "सल्लाह माग्नुहोस्",
+    faqKicker: "प्रायः सोधिने प्रश्न", faqTitle: "सम्पत्ति किन्नुअघि जान्नुपर्ने कुरा",
+    faqOneQ: "जग्गा किनमेलका लागि आवश्यक कागजात के हुन्?",
+    faqOneA: "प्रमाणित लालीपुर्जा, नागरिकता, कित्ता/नक्सा विवरण, मालपोत तारेख र सम्भावित भारकागजात जाँच आवश्यक हुन्छ। हामी स्थानअनुसार जाँचमा मार्गदर्शन गर्छौँ।",
+    faqTwoQ: "साइट भ्रमण गर्न शुल्क लाग्छ?",
+    faqTwoA: "प्रारम्भिक जानकारी र स्थल निरीक्षणको कुरा हाम्रो कार्यालयसँग छलफलबाट निर्धारण हुन्छ। कुनै कार्य अघि शुल्क र शर्त स्पष्ट गरिन्छ।",
+    faqThreeQ: "म आफूले चाहेको नयाँ सम्पत्ति जानकारी पाउन सक्छु?",
+    faqThreeA: "हो। बुकिङ फाराममा स्थान, बजेट, सम्पत्तिको प्रकार र समय उल्लेख गर्नुहोस्; हामी उपयुक्त उपलब्ध विकल्पमा सम्पर्क गर्नेछौँ।",
+    propertyDetailKicker: "सम्पत्ति विवरण", dialogLocation: "कन्काई र आसपास",
+    dialogDocs: "कागजात जाँच उपलब्ध", dialogVisit: "निरीक्षण बुक गर्न मिल्ने",
+    dialogResidentialTitle: "आवासीय जग्गा", dialogResidentialText: "सडक नजिक रहेको, बसोबास तथा दीर्घकालीन लगानीका लागि उपयुक्त स्थान।",
+    dialogCommercialTitle: "व्यावसायिक प्लट", dialogCommercialText: "कार्यालय, पसल वा उद्यमका लागि राम्रो पहुँच र चहलपहल भएको स्थान।",
+    dialogHouseTitle: "आधुनिक आवास", dialogHouseText: "सबल संरचना, सुखद वातावरण तथा दैनिक सुविधासँग सहज पहुँच भएको घर।"
   },
   en: {
     priorityPhone: "Proprietor phone", shortAddress: "Ward 3, Kankai Municipality, Surunga Bazaar",
@@ -144,11 +226,41 @@ const translations = {
     formName: "Your name", formPhone: "Phone number", formInterest: "How can we help?",
     formLand: "Buy or sell land", formHouse: "Find or rent a house", formAdvice: "Documents and advice", formVisit: "Book a site visit",
     formMessage: "Message", sendRequest: "Send request", quickLinks: "Quick links", bookingLink: "Booking",
-    rights: "All rights reserved"
+    rights: "All rights reserved",
+    snapshotKicker: "Local market", snapshotTitle: "S & D at a glance",
+    snapshotText: "Local support for buying, selling, renting and property investment around Surunga and Kankai.",
+    snapshotStatOne: "Successful projects", snapshotStatTwo: "Days of support",
+    snapshotStatThree: "Core service areas", snapshotStatFour: "Personal guidance",
+    cornerPlot: "Corner plot", investmentPlot: "Investment site", familyRental: "Family home",
+    rentAsk: "Ask for rent or price",
+    cornerTitle: "Residential corner plot", cornerText: "Open space suited to home construction or long-term investment.",
+    investmentTitle: "Roadside investment site", investmentText: "A convenient location near town for shops, offices or rental business.",
+    familyTitle: "Peaceful family home", familyText: "A comfortable family setting with convenient access and quiet surroundings.",
+    dialogCornerTitle: "Residential corner plot", dialogCornerText: "An open, convenient corner property suited to construction or long-term investment.",
+    dialogInvestmentTitle: "Roadside investment site", dialogInvestmentText: "A visible, accessible location suited to shops, offices or rental businesses.",
+    dialogFamilyTitle: "Peaceful family home", dialogFamilyText: "A comfortable family property with a quiet setting and convenient access to everyday facilities.",
+    resetSearch: "Reset", viewDetails: "View details",
+    areaKicker: "Explore by area", areaTitle: "Find the right location", areaAll: "View all available properties",
+    surungaLabel: "Surunga Bazaar", kankaiLabel: "Kankai Municipality",
+    areaSurunga: "For homes and residential living", areaKankai: "For business and investment",
+    areaCustomLabel: "Choose your own location", areaCustom: "Tell us your budget, location and purpose",
+    exploreArea: "Explore area", askForLocation: "Request guidance",
+    faqKicker: "Frequently asked questions", faqTitle: "What to know before buying property",
+    faqOneQ: "What documents are needed for a land purchase?",
+    faqOneA: "You generally need the Lalpurja, citizenship, plot map, tax record and checking for any encumbrance or burden. We guide you through area-specific checks.",
+    faqTwoQ: "Is there a charge for a site visit?",
+    faqTwoA: "The initial enquiry and site visit terms are discussed with our office. Any fee or condition is made clear before work begins.",
+    faqThreeQ: "Can I receive updates for a property I am looking for?",
+    faqThreeA: "Yes. Add the preferred location, budget, property type and timing in the booking form. We will contact you about suitable available options.",
+    propertyDetailKicker: "Property details", dialogLocation: "Kankai and nearby areas",
+    dialogDocs: "Document checks available", dialogVisit: "Site visits can be booked",
+    dialogResidentialTitle: "Residential land", dialogResidentialText: "Road-accessible land suitable for residence and long-term investment.",
+    dialogCommercialTitle: "Commercial plot", dialogCommercialText: "A well-connected location suited to offices, shops or an emerging business.",
+    dialogHouseTitle: "Modern house", dialogHouseText: "A strong structure in a comfortable setting with convenient access to everyday facilities."
   }
 };
 
-const langToggle = document.querySelector("[data-lang-toggle]");
+const langToggles = document.querySelectorAll("[data-lang-toggle]");
 
 function setLanguage(language) {
   document.documentElement.lang = language;
@@ -156,13 +268,19 @@ function setLanguage(language) {
     const key = element.dataset.i18n;
     if (translations[language][key]) element.textContent = translations[language][key];
   });
-  document.querySelector("[data-lang-ne]").classList.toggle("active", language === "ne");
-  document.querySelector("[data-lang-en]").classList.toggle("active", language === "en");
+  document.querySelectorAll("[data-lang-ne]").forEach(function (element) {
+    element.classList.toggle("active", language === "ne");
+  });
+  document.querySelectorAll("[data-lang-en]").forEach(function (element) {
+    element.classList.toggle("active", language === "en");
+  });
   localStorage.setItem("sd-language", language);
 }
 
-langToggle.addEventListener("click", function () {
-  setLanguage(document.documentElement.lang === "ne" ? "en" : "ne");
+langToggles.forEach(function (toggle) {
+  toggle.addEventListener("click", function () {
+    setLanguage(document.documentElement.lang === "ne" ? "en" : "ne");
+  });
 });
 
 setLanguage(localStorage.getItem("sd-language") || "ne");
@@ -219,13 +337,240 @@ propertySearch.addEventListener("submit", function (event) {
   event.preventDefault();
   const type = document.getElementById("propertyType").value;
   const location = document.getElementById("propertyLocation").value;
+  let visibleCount = 0;
   propertyCards.forEach(function (card) {
     const typeMatch = type === "all" || card.dataset.propertyType === type;
     const locationMatch = location === "all" || card.dataset.propertyLocation === location;
-    card.classList.toggle("is-hidden", !(typeMatch && locationMatch));
+    const isHidden = !(typeMatch && locationMatch);
+    card.classList.toggle("is-hidden", isHidden);
+    if (!isHidden) visibleCount += 1;
   });
+  const countElement = document.querySelector("[data-search-count]");
+  const countText = document.documentElement.lang === "ne"
+    ? visibleCount + " वटा विकल्प भेटियो"
+    : visibleCount + (visibleCount === 1 ? " property found" : " properties found");
+  if (countElement) countElement.textContent = countText;
   document.getElementById("property").scrollIntoView({ behavior: "smooth" });
 });
+
+const searchReset = document.querySelector("[data-search-reset]");
+if (searchReset) {
+  searchReset.addEventListener("click", function () {
+    window.setTimeout(function () {
+      document.querySelectorAll("[data-custom-select]").forEach(function (customSelect) {
+        const triggerText = customSelect.querySelector(".custom-select-trigger span");
+        const nativeSelect = customSelect.querySelector("select");
+        if (triggerText && nativeSelect && nativeSelect.id !== "propertyType" && nativeSelect.id !== "propertyLocation") return;
+        if (nativeSelect && nativeSelect.options.length) {
+          nativeSelect.selectedIndex = 0;
+          triggerText.textContent = nativeSelect.options[0].textContent;
+          customSelect.querySelectorAll("li").forEach(function (item, index) {
+            item.classList.toggle("selected", index === 0);
+            item.setAttribute("aria-selected", String(index === 0));
+          });
+        }
+      });
+      propertyCards.forEach(function (card) { card.classList.remove("is-hidden"); });
+      const countElement = document.querySelector("[data-search-count]");
+      if (countElement) countElement.textContent = "";
+    }, 0);
+  });
+}
+
+document.querySelectorAll("[data-area-search]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const location = button.dataset.areaSearch;
+    const locationSelect = document.getElementById("propertyLocation");
+    const locationCustom = locationSelect.closest("[data-custom-select]");
+    locationSelect.value = location;
+    const triggerText = locationCustom.querySelector(".custom-select-trigger span");
+    const selectedOption = locationCustom.querySelector('[data-value="' + location + '"]');
+    if (triggerText && selectedOption) triggerText.textContent = selectedOption.textContent;
+    document.getElementById("propertySearch").requestSubmit();
+  });
+});
+
+document.querySelectorAll("[data-location-filter]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const location = button.dataset.locationFilter;
+    const locationSelect = document.getElementById("propertyLocation");
+    const locationCustom = locationSelect.closest("[data-custom-select]");
+    locationSelect.value = location;
+    const triggerText = locationCustom.querySelector(".custom-select-trigger span");
+    const selectedOption = locationCustom.querySelector('[data-value="' + location + '"]');
+    if (triggerText && selectedOption) triggerText.textContent = selectedOption.textContent;
+    document.getElementById("propertySearch").requestSubmit();
+  });
+});
+
+document.querySelectorAll("[data-favorite]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    button.classList.toggle("active");
+    const icon = button.querySelector("ion-icon");
+    const isActive = button.classList.contains("active");
+    icon.setAttribute("name", isActive ? "heart" : "heart-outline");
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+});
+
+document.querySelectorAll(".faq-question").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const item = button.closest(".faq-item");
+    const isOpen = item.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(isOpen));
+  });
+});
+
+const propertyDialog = document.querySelector("[data-property-dialog]");
+const dialogData = {
+  residential: {
+    titleKey: "dialogResidentialTitle",
+    textKey: "dialogResidentialText",
+    image: "./assets/images/property-1.jpg"
+  },
+  commercial: {
+    titleKey: "dialogCommercialTitle",
+    textKey: "dialogCommercialText",
+    image: "./assets/images/property-2.jpg"
+  },
+  house: {
+    titleKey: "dialogHouseTitle",
+    textKey: "dialogHouseText",
+    image: "./assets/images/property-3.jpg"
+  },
+  corner: {
+    titleKey: "dialogCornerTitle",
+    textKey: "dialogCornerText",
+    image: "./assets/images/property-4.png"
+  },
+  investment: {
+    titleKey: "dialogInvestmentTitle",
+    textKey: "dialogInvestmentText",
+    image: "./assets/images/property-2.jpg"
+  },
+  family: {
+    titleKey: "dialogFamilyTitle",
+    textKey: "dialogFamilyText",
+    image: "./assets/images/property-3.jpg"
+  }
+};
+
+document.querySelectorAll("[data-property-detail]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const data = dialogData[button.dataset.propertyDetail];
+    const language = document.documentElement.lang;
+    propertyDialog.querySelector("[data-dialog-image]").src = data.image;
+    propertyDialog.querySelector("[data-dialog-title]").textContent = translations[language][data.titleKey];
+    propertyDialog.querySelector("[data-dialog-text]").textContent = translations[language][data.textKey];
+    if (typeof propertyDialog.showModal === "function") propertyDialog.showModal();
+  });
+});
+
+const dialogClose = document.querySelector("[data-dialog-close]");
+const dialogCloseLink = document.querySelector("[data-dialog-close-link]");
+if (dialogClose) dialogClose.addEventListener("click", function () { propertyDialog.close(); });
+if (dialogCloseLink) dialogCloseLink.addEventListener("click", function () { propertyDialog.close(); });
+if (propertyDialog) {
+  propertyDialog.addEventListener("click", function (event) {
+    if (event.target === propertyDialog) propertyDialog.close();
+  });
+}
+
+/**
+ * Interactive cursor and rainbow trail
+ */
+const finePointer = window.matchMedia("(pointer: fine)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (finePointer.matches && !reducedMotion.matches) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "cursor-trail";
+  document.body.appendChild(canvas);
+  const context = canvas.getContext("2d");
+
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let mouseX = width / 2;
+  let mouseY = height / 2;
+  const trail = [];
+  let previousTrailX = mouseX;
+  let previousTrailY = mouseY;
+
+  function resizeTrail() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  resizeTrail();
+  window.addEventListener("resize", resizeTrail);
+
+  window.addEventListener("mousemove", function (event) {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+
+    const distance = Math.hypot(mouseX - previousTrailX, mouseY - previousTrailY);
+    if (distance > 3) {
+      trail.push({
+        x: mouseX,
+        y: mouseY,
+        previousX: previousTrailX,
+        previousY: previousTrailY,
+        life: 1
+      });
+      previousTrailX = mouseX;
+      previousTrailY = mouseY;
+    }
+    if (trail.length > 38) trail.shift();
+  });
+
+  function drawTrail() {
+    context.clearRect(0, 0, width, height);
+
+    if (trail.length > 1) {
+      context.save();
+      context.lineCap = "round";
+      context.lineJoin = "round";
+
+      for (let index = trail.length - 1; index > 0; index -= 1) {
+        const point = trail[index];
+        const previous = trail[index - 1];
+        const ratio = index / trail.length;
+        const taper = 1.2 + ratio * 7.5;
+        const hue = 158 - ratio * 24;
+
+        context.beginPath();
+        context.moveTo(previous.x - (point.x - previous.x) * 0.12, previous.y - (point.y - previous.y) * 0.12);
+        context.quadraticCurveTo(
+          previous.x,
+          previous.y,
+          point.x,
+          point.y
+        );
+        context.strokeStyle = "hsla(" + hue + ", 88%, 55%, " + (ratio * point.life * 0.62) + ")";
+        context.lineWidth = taper;
+        context.shadowBlur = 11;
+        context.shadowColor = "hsla(" + hue + ", 92%, 58%, " + (ratio * 0.58) + ")";
+        context.stroke();
+      }
+      context.restore();
+
+      for (let index = 0; index < trail.length; index += 1) {
+        trail[index].life -= 0.018;
+      }
+      while (trail.length && trail[0].life <= 0) trail.shift();
+    }
+
+    window.requestAnimationFrame(drawTrail);
+  }
+
+  drawTrail();
+}
 
 const bookingForm = document.getElementById("bookingForm");
 bookingForm.addEventListener("submit", function (event) {

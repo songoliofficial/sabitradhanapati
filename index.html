@@ -55,6 +55,11 @@
           </span>
         </a>
 
+        <button class="lang-switch mobile-header-lang" type="button" data-lang-toggle aria-label="Switch language">
+          <span class="active" data-lang-ne>नेपाली</span>
+          <span data-lang-en>English</span>
+        </button>
+
         <nav class="navbar" data-navbar>
           <div class="navbar-top">
             <a href="#home" class="brand" aria-label="S & D Land and Housing">
@@ -64,6 +69,17 @@
             <button class="nav-close-btn" data-nav-close-btn aria-label="Close menu">
               <ion-icon name="close-outline"></ion-icon>
             </button>
+          </div>
+
+          <div class="mobile-nav-actions">
+            <button class="lang-switch" type="button" data-lang-toggle aria-label="Switch language">
+              <span class="active" data-lang-ne>नेपाली</span>
+              <span data-lang-en>English</span>
+            </button>
+            <a href="tel:+9779814860470" class="mobile-nav-call">
+              <ion-icon name="call-outline"></ion-icon>
+              <span data-i18n="callNow">अहिले फोन गर्नुहोस्</span>
+            </a>
           </div>
 
           <div class="navbar-bottom">
@@ -167,11 +183,17 @@
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn search-submit">
-              <ion-icon name="search-outline"></ion-icon>
-              <span data-i18n="searchNow">सम्पत्ति खोज्नुहोस्</span>
-            </button>
+            <div class="search-actions">
+              <button type="submit" class="btn search-submit">
+                <ion-icon name="search-outline"></ion-icon>
+                <span data-i18n="searchNow">सम्पत्ति खोज्नुहोस्</span>
+              </button>
+              <button type="reset" class="search-reset" data-search-reset>
+                <ion-icon name="refresh-outline"></ion-icon><span data-i18n="resetSearch">रिसेट</span>
+              </button>
+            </div>
           </form>
+          <p class="search-result-count" data-search-count aria-live="polite"></p>
         </div>
       </section>
 
@@ -252,6 +274,48 @@
         </div>
       </section>
 
+      <section class="market-snapshot" id="market">
+        <div class="container">
+          <div class="snapshot-intro">
+            <p class="section-subtitle" data-i18n="snapshotKicker">स्थानीय बजार</p>
+            <h2 data-i18n="snapshotTitle">एक नजरमा S &amp; D सेवा</h2>
+            <p data-i18n="snapshotText">सुरुङ्गा र कन्काई आसपासको खरिद, बिक्री, भाडा तथा लगानी सम्बन्धी स्थानिय सहायता।</p>
+          </div>
+          <div class="snapshot-stats">
+            <article><strong>35+</strong><span data-i18n="snapshotStatOne">सफल परियोजना</span></article>
+            <article><strong>7</strong><span data-i18n="snapshotStatTwo">दिन सेवा</span></article>
+            <article><strong>3</strong><span data-i18n="snapshotStatThree">मुख्य सेवा क्षेत्र</span></article>
+            <article><strong>100%</strong><span data-i18n="snapshotStatFour">व्यक्तिगत सहयोग</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="area-guide" id="areas">
+        <div class="container">
+          <div class="area-heading">
+            <div>
+              <p class="section-subtitle" data-i18n="areaKicker">छुट्टै क्षेत्र</p>
+              <h2 class="h2 section-title" data-i18n="areaTitle">स्थान अनुसार राम्रो विकल्प खोज्नुहोस्</h2>
+            </div>
+            <a href="#property" class="area-all-link"><span data-i18n="areaAll">सबै उपलब्ध सम्पत्ति</span><ion-icon name="arrow-forward-outline"></ion-icon></a>
+          </div>
+          <div class="area-grid">
+            <article class="area-card">
+              <img src="./assets/images/property-1.jpg" alt="Surunga residential area">
+              <div class="area-card-overlay"><span data-i18n="surungaLabel">सुरुङ्गा बजार</span><strong data-i18n="areaSurunga">बसोबास र आवासका लागि</strong><button type="button" data-area-search="surunga" data-i18n="exploreArea">क्षेत्र हेर्नुहोस्</button></div>
+            </article>
+            <article class="area-card">
+              <img src="./assets/images/property-2.jpg" alt="Kankai commercial area">
+              <div class="area-card-overlay"><span data-i18n="kankaiLabel">कन्काई नगरपालिका</span><strong data-i18n="areaKankai">व्यवसाय र लगानीका लागि</strong><button type="button" data-area-search="kankai" data-i18n="exploreArea">क्षेत्र हेर्नुहोस्</button></div>
+            </article>
+            <article class="area-card area-card-accent">
+              <ion-icon name="compass-outline"></ion-icon>
+              <div><span data-i18n="areaCustomLabel">आफ्नो स्थान चयन गर्नुहोस्</span><strong data-i18n="areaCustom">चाहेको बजेट, स्थान र उद्देश्य भन्नुहोस्</strong><a href="#booking" data-i18n="askForLocation">सल्लाह माग्नुहोस्</a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="property" id="property">
         <div class="container">
           <p class="section-subtitle" data-i18n="propertyKicker">सम्पत्तिहरू</p>
@@ -262,13 +326,16 @@
                 <figure class="card-banner">
                   <img src="./assets/images/property-1.jpg" alt="Residential land" class="w-100">
                   <div class="card-badge green" data-i18n="landSale">जग्गा बिक्रीमा</div>
-                  <div class="banner-actions"><button class="banner-actions-btn"><ion-icon name="location"></ion-icon><address data-i18n="surunga">सुरुङ्गा, कन्काई</address></button></div>
+                  <div class="banner-actions"><button type="button" class="banner-actions-btn" data-location-filter="surunga"><ion-icon name="location"></ion-icon><address data-i18n="surunga">सुरुङ्गा, कन्काई</address></button></div>
                 </figure>
                 <div class="card-content">
                   <div class="card-price"><strong data-i18n="priceAsk">मूल्य माग्नुहोस्</strong></div>
                   <h3 class="h3 card-title" data-i18n="land1Title">आवासीय जग्गा</h3>
                   <p class="card-text" data-i18n="land1Text">सडक नजिक रहेको, बसोबास तथा लगानीका लागि उपयुक्त जग्गा।</p>
-                  <a href="#booking" class="property-action" data-i18n="requestVisit">निरीक्षण अनुरोध गर्नुहोस्</a>
+                  <div class="property-card-actions">
+                    <button type="button" class="property-action" data-property-detail="residential" data-i18n="viewDetails">विवरण हेर्नुहोस्</button>
+                    <button type="button" class="property-favorite" data-favorite aria-label="Save property"><ion-icon name="heart-outline"></ion-icon></button>
+                  </div>
                 </div>
               </div>
             </li>
@@ -277,13 +344,16 @@
                 <figure class="card-banner">
                   <img src="./assets/images/property-2.jpg" alt="Commercial land" class="w-100">
                   <div class="card-badge orange" data-i18n="landCommercial">व्यावसायिक जग्गा</div>
-                  <div class="banner-actions"><button class="banner-actions-btn"><ion-icon name="location"></ion-icon><address data-i18n="surunga">सुरुङ्गा, कन्काई</address></button></div>
+                  <div class="banner-actions"><button type="button" class="banner-actions-btn" data-location-filter="surunga"><ion-icon name="location"></ion-icon><address data-i18n="surunga">सुरुङ्गा, कन्काई</address></button></div>
                 </figure>
                 <div class="card-content">
                   <div class="card-price"><strong data-i18n="priceAsk">मूल्य माग्नुहोस्</strong></div>
                   <h3 class="h3 card-title" data-i18n="land2Title">व्यावसायिक प्लट</h3>
                   <p class="card-text" data-i18n="land2Text">कार्यालय, पसल वा अन्य व्यवसायका लागि राम्रो स्थान र पहुँच।</p>
-                  <a href="#booking" class="property-action" data-i18n="requestVisit">निरीक्षण अनुरोध गर्नुहोस्</a>
+                  <div class="property-card-actions">
+                    <button type="button" class="property-action" data-property-detail="commercial" data-i18n="viewDetails">विवरण हेर्नुहोस्</button>
+                    <button type="button" class="property-favorite" data-favorite aria-label="Save property"><ion-icon name="heart-outline"></ion-icon></button>
+                  </div>
                 </div>
               </div>
             </li>
@@ -292,13 +362,70 @@
                 <figure class="card-banner">
                   <img src="./assets/images/property-3.jpg" alt="House" class="w-100">
                   <div class="card-badge green" data-i18n="houseSale">घर बिक्रीमा</div>
-                  <div class="banner-actions"><button class="banner-actions-btn"><ion-icon name="location"></ion-icon><address data-i18n="kankai">कन्काई नगरपालिका</address></button></div>
+                  <div class="banner-actions"><button type="button" class="banner-actions-btn" data-location-filter="kankai"><ion-icon name="location"></ion-icon><address data-i18n="kankai">कन्काई नगरपालिका</address></button></div>
                 </figure>
                 <div class="card-content">
                   <div class="card-price"><strong data-i18n="priceAsk">मूल्य माग्नुहोस्</strong></div>
                   <h3 class="h3 card-title" data-i18n="houseTitle">आधुनिक आवास</h3>
                   <p class="card-text" data-i18n="houseText">सबल संरचना, सुखद वातावरण र सुविधाजनक पहुँच भएको घर।</p>
-                  <a href="#booking" class="property-action" data-i18n="requestVisit">निरीक्षण अनुरोध गर्नुहोस्</a>
+                  <div class="property-card-actions">
+                    <button type="button" class="property-action" data-property-detail="house" data-i18n="viewDetails">विवरण हेर्नुहोस्</button>
+                    <button type="button" class="property-favorite" data-favorite aria-label="Save property"><ion-icon name="heart-outline"></ion-icon></button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-property-type="land" data-property-location="kankai">
+              <div class="property-card">
+                <figure class="card-banner">
+                  <img src="./assets/images/property-4.png" alt="Residential plot">
+                  <div class="card-badge green" data-i18n="cornerPlot">कोर्नर प्लट</div>
+                  <div class="banner-actions"><button type="button" class="banner-actions-btn" data-location-filter="kankai"><ion-icon name="location"></ion-icon><address data-i18n="kankai">कन्काई नगरपालिका</address></button></div>
+                </figure>
+                <div class="card-content">
+                  <div class="card-price"><strong data-i18n="priceAsk">मूल्य माग्नुहोस्</strong></div>
+                  <h3 class="h3 card-title" data-i18n="cornerTitle">आवासीय कोर्नर प्लट</h3>
+                  <p class="card-text" data-i18n="cornerText">घर निर्माण वा दीर्घकालीन लगानीका लागि उपयुक्त खुला स्थान।</p>
+                  <div class="property-card-actions">
+                    <button type="button" class="property-action" data-property-detail="corner" data-i18n="viewDetails">विवरण हेर्नुहोस्</button>
+                    <button type="button" class="property-favorite" data-favorite aria-label="Save property"><ion-icon name="heart-outline"></ion-icon></button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-property-type="commercial" data-property-location="kankai">
+              <div class="property-card">
+                <figure class="card-banner">
+                  <img src="./assets/images/property-2.jpg" alt="Shophouse investment property">
+                  <div class="card-badge orange" data-i18n="investmentPlot">लगानी स्थल</div>
+                  <div class="banner-actions"><button type="button" class="banner-actions-btn" data-location-filter="kankai"><ion-icon name="location"></ion-icon><address data-i18n="kankai">कन्काई नगरपालिका</address></button></div>
+                </figure>
+                <div class="card-content">
+                  <div class="card-price"><strong data-i18n="priceAsk">मूल्य माग्नुहोस्</strong></div>
+                  <h3 class="h3 card-title" data-i18n="investmentTitle">सडक छेउको लगानी स्थल</h3>
+                  <p class="card-text" data-i18n="investmentText">पसल, कार्यालय वा भाडा उद्यमका लागि सहर नजिकको राम्रो स्थान।</p>
+                  <div class="property-card-actions">
+                    <button type="button" class="property-action" data-property-detail="investment" data-i18n="viewDetails">विवरण हेर्नुहोस्</button>
+                    <button type="button" class="property-favorite" data-favorite aria-label="Save property"><ion-icon name="heart-outline"></ion-icon></button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li data-property-type="house" data-property-location="surunga">
+              <div class="property-card">
+                <figure class="card-banner">
+                  <img src="./assets/images/property-3.jpg" alt="Family house">
+                  <div class="card-badge green" data-i18n="familyRental">परिवार आवास</div>
+                  <div class="banner-actions"><button type="button" class="banner-actions-btn" data-location-filter="surunga"><ion-icon name="location"></ion-icon><address data-i18n="surunga">सुरुङ्गा, कन्काई</address></button></div>
+                </figure>
+                <div class="card-content">
+                  <div class="card-price"><strong data-i18n="rentAsk">भाडा/मूल्य माग्नुहोस्</strong></div>
+                  <h3 class="h3 card-title" data-i18n="familyTitle">शान्त परिवार आवास</h3>
+                  <p class="card-text" data-i18n="familyText">पारिवारिक बसोबासका लागि सुविधाजनक पहुँच, शान्त वातावरण र खुला ठाउँ।</p>
+                  <div class="property-card-actions">
+                    <button type="button" class="property-action" data-property-detail="family" data-i18n="viewDetails">विवरण हेर्नुहोस्</button>
+                    <button type="button" class="property-favorite" data-favorite aria-label="Save property"><ion-icon name="heart-outline"></ion-icon></button>
+                  </div>
                 </div>
               </div>
             </li>
@@ -314,6 +441,29 @@
             <article class="testimonial-card"><div class="quote-icon"><ion-icon name="chatquote-outline"></ion-icon></div><p data-i18n="reviewOne">“सम्पूर्ण प्रक्रिया स्पष्ट र पारदर्शी थियो। सही जग्गा छान्न विशेष सहयोग पाइयो।”</p><div class="review-author"><strong data-i18n="reviewOneName">स्थानीय ग्राहक</strong><span>★★★★★</span></div></article>
             <article class="testimonial-card"><div class="quote-icon"><ion-icon name="chatquote-outline"></ion-icon></div><p data-i18n="reviewTwo">“बजेट अनुसार आवास खोज्ने काम धेरै सजिलो भयो। टीम समयमै उपलब्ध रह्यो।”</p><div class="review-author"><strong data-i18n="reviewTwoName">परिवार</strong><span>★★★★★</span></div></article>
             <article class="testimonial-card"><div class="quote-icon"><ion-icon name="chatquote-outline"></ion-icon></div><p data-i18n="reviewThree">“कागजात तथा स्थल निरीक्षणमा पूर्ण मार्गदर्शन पाइयो। विश्वसनीय अनुभव।”</p><div class="review-author"><strong data-i18n="reviewThreeName">लगानीकर्ता</strong><span>★★★★★</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="container">
+          <div class="faq-heading">
+            <p class="section-subtitle" data-i18n="faqKicker">प्रायः सोधिने प्रश्न</p>
+            <h2 class="h2 section-title" data-i18n="faqTitle">सम्पत्ति किन्नुअघि जान्नुपर्ने कुरा</h2>
+          </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false"><span data-i18n="faqOneQ">जग्गा किनमेलका लागि आवश्यक कागजात के हुन्?</span><ion-icon name="chevron-down-outline"></ion-icon></button>
+              <div class="faq-answer"><p data-i18n="faqOneA">प्रमाणित लालीपुर्जा, नागरिकता, कित्ता/नक्सा विवरण, मालपोत तारेख र सम्भावित भारकागजात जाँच आवश्यक हुन्छ। हामी स्थानअनुसार जाँचमा मार्गदर्शन गर्छौँ।</p></div>
+            </article>
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false"><span data-i18n="faqTwoQ">साइट भ्रमण गर्न शुल्क लाग्छ?</span><ion-icon name="chevron-down-outline"></ion-icon></button>
+              <div class="faq-answer"><p data-i18n="faqTwoA">प्रारम्भिक जानकारी र स्थल निरीक्षणको कुरा हाम्रो कार्यालयसँग छलफलबाट निर्धारण हुन्छ। कुनै कार्य अघि शुल्क र शर्त स्पष्ट गरिन्छ।</p></div>
+            </article>
+            <article class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false"><span data-i18n="faqThreeQ">म आफूले चाहेको नयाँ सम्पत्ति जानकारी पाउन सक्छु?</span><ion-icon name="chevron-down-outline"></ion-icon></button>
+              <div class="faq-answer"><p data-i18n="faqThreeA">हो। बुकिङ फाराममा स्थान, बजेट, सम्पत्तिको प्रकार र समय उल्लेख गर्नुहोस्; हामी उपयुक्त उपलब्ध विकल्पमा सम्पर्क गर्नेछौँ।</p></div>
+            </article>
           </div>
         </div>
       </section>
@@ -373,6 +523,22 @@
           </div>
         </div>
       </section>
+
+      <dialog class="property-dialog" data-property-dialog>
+        <button type="button" class="dialog-close" data-dialog-close aria-label="Close"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="dialog-banner"><img src="./assets/images/property-1.jpg" alt="" data-dialog-image></div>
+        <div class="dialog-content">
+          <p class="dialog-kicker" data-i18n="propertyDetailKicker">सम्पत्ति विवरण</p>
+          <h2 data-dialog-title>आवासीय जग्गा</h2>
+          <p data-dialog-text>सडक नजिक रहेको जग्गा।</p>
+          <ul class="dialog-facts">
+            <li><ion-icon name="location-outline"></ion-icon><span data-i18n="dialogLocation">कन्काई र आसपास</span></li>
+            <li><ion-icon name="document-text-outline"></ion-icon><span data-i18n="dialogDocs">कागजात जाँच उपलब्ध</span></li>
+            <li><ion-icon name="calendar-outline"></ion-icon><span data-i18n="dialogVisit">निरीक्षण बुक गर्न मिल्ने</span></li>
+          </ul>
+          <a href="#booking" class="btn dialog-book" data-dialog-close-link><ion-icon name="calendar-outline"></ion-icon><span data-i18n="requestVisit">निरीक्षण अनुरोध गर्नुहोस्</span></a>
+        </div>
+      </dialog>
     </article>
   </main>
 
@@ -401,9 +567,9 @@
         </div>
         <div class="footer-team">
           <h3 data-i18n="footerTeam">सम्पर्क टोली</h3>
-          <a href="tel:+9779814776651"><ion-icon name="person-outline"></ion-icon><span><small>Manager - Degraj Pathak</small><strong>9814776651</strong></span></a>
-          <a href="tel:+9779827929632"><ion-icon name="person-outline"></ion-icon><span><small>Nitesh BK</small><strong>+977 9827929632</strong></span></a>
+          <a href="tel:+9779827929632"><ion-icon name="person-outline"></ion-icon><span><small>Manager - Nitesh BK</small><strong>9827929632</strong></span></a>
           <a href="tel:+9779749208803"><ion-icon name="card-outline"></ion-icon><span><small>Accountant - Krishna Bhattarai</small><strong>+977 9749208803</strong></span></a>
+          <a href="tel:+9779814776651"><ion-icon name="call-outline"></ion-icon><span><small data-i18n="officeContact">कार्यालय सम्पर्क</small><strong>9814776651</strong></span></a>
         </div>
       </div>
     </div>
