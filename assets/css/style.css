@@ -4678,6 +4678,320 @@ textarea,
   .footer-team a {
     min-height: 48px;
   }
+}
+
+/* Final small-phone layout: keep every section within the viewport */
+@media (max-width: 600px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 14px;
+  }
+
+  .header-bottom {
+    height: 62px;
+    min-height: 62px;
+  }
+
+  .header-bottom .container {
+    height: 62px;
+    min-height: 62px;
+  }
+
+  .header-bottom .brand {
+    width: 44px;
+    max-width: 44px;
+  }
+
+  .header-bottom .mobile-header-lang {
+    width: 118px;
+    max-width: 118px;
+    margin-right: 0;
+  }
+
+  .header-bottom-actions {
+    height: calc(64px + env(safe-area-inset-bottom));
+    min-height: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .header-bottom-actions-btn {
+    height: 52px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 34px 0 38px;
+  }
+
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-title {
+    max-width: 100%;
+    margin-inline: 0;
+    font-size: clamp(28px, 8.5vw, 34px);
+    line-height: 1.18;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    padding-left: 10px;
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .btn {
+    min-height: 50px;
+  }
+
+  .hero-banner {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+  .hero-badge {
+    right: 6px;
+    bottom: 8px;
+    max-width: 168px;
+    padding: 8px 10px;
+  }
+
+  .hero-badge ion-icon {
+    font-size: 22px;
+  }
+
+  .hero-badge strong {
+    font-size: 12px;
+  }
+
+  .hero-trust {
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .hero-trust div {
+    min-width: 0;
+    padding-right: 6px;
+  }
+
+  .hero-trust strong {
+    font-size: 14px;
+  }
+
+  .hero-trust span {
+    font-size: 9.5px;
+  }
+
+  .quick-search {
+    margin-top: 10px;
+  }
+
+  .quick-search-form {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .search-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .search-submit,
+  .search-reset {
+    width: 100%;
+  }
+
+  .trust-strip {
+    padding: 28px 0 12px;
+  }
+
+  .trust-strip .container,
+  .process-list,
+  .footer-top .container {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-item {
+    min-width: 0;
+  }
+
+  .about .container,
+  .booking .container,
+  .market-snapshot .container {
+    grid-template-columns: 1fr;
+  }
+
+  .about-banner {
+    min-height: 300px;
+  }
+
+  .about-banner .abs-img {
+    max-width: 58%;
+  }
+
+  .about-content {
+    min-width: 0;
+  }
+
+  .about-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about-item {
+    width: 100%;
+  }
+
+  .service-list,
+  .testimonial-grid,
+  .area-grid,
+  .snapshot-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .service-list > li,
+  .process-list > li {
+    width: 100%;
+  }
+
+  .process-card {
+    min-width: 0;
+  }
+
+  .snapshot-intro,
+  .snapshot-stats {
+    min-width: 0;
+  }
+
+  .snapshot-stats article {
+    min-height: 96px;
+  }
+
+  .area-heading {
+    display: block;
+  }
+
+  .area-card,
+  .area-card-accent {
+    grid-column: auto;
+    min-width: 0;
+  }
+
+  .property-list {
+    width: 100%;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 286px);
+    grid-template-columns: none;
+    gap: 14px;
+    margin-inline: 0;
+    padding: 8px 14px 30px;
+    overflow-x: auto;
+  }
+
+  .property-list > li {
+    min-width: 0;
+  }
+
+  .property-card {
+    min-width: 0;
+  }
+
+  .testimonial-card > p {
+    min-height: 0;
+  }
+
+  .faq-question {
+    min-height: 62px;
+    text-align: left;
+  }
+
+  .faq-answer p {
+    padding-right: 12px;
+  }
+
+  .booking-copy h2 {
+    font-size: 26px;
+  }
+
+  .booking-form {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cta .container {
+    align-items: stretch;
+  }
+
+  .cta-actions {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .cta-phone,
+  .cta-secondary {
+    width: 100%;
+  }
+
+  .footer {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .footer-top {
+    padding-block: 34px 28px;
+  }
+
+  .footer-top .container {
+    gap: 26px;
+  }
+
+  .footer-brand,
+  .footer-links,
+  .footer-contact,
+  .footer-team {
+    min-width: 0;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .property-dialog {
+    width: calc(100% - 20px);
+  }
+
+  .dialog-banner {
+    min-height: 190px;
+  }
+
+  .dialog-content {
+    padding: 24px 18px 20px;
+  }
 
   .copyright-copy {
     min-height: 58px;
