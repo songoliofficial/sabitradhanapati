@@ -1955,7 +1955,9 @@ body { color: hsl(222, 30%, 18%); }
 }
 
 .header-bottom .container {
+  display: flex;
   min-height: 52px;
+  align-items: center;
 }
 
 .brand-mark {
@@ -4525,9 +4527,13 @@ textarea,
 
   .header-bottom {
     height: 62px;
+    padding-block: 0;
   }
 
   .header-bottom .container {
+    height: 62px;
+    min-height: 62px;
+    align-items: center;
     justify-content: flex-start;
   }
 
@@ -4698,15 +4704,6 @@ textarea,
     padding-inline: 14px;
   }
 
-  .header-bottom .container {
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .header-bottom .brand {
-    flex: 0 0 44px;
-  }
-
   .header-bottom {
     height: 62px;
     min-height: 62px;
@@ -4725,7 +4722,6 @@ textarea,
   .header-bottom .mobile-header-lang {
     width: 118px;
     max-width: 118px;
-    margin-left: 0;
     margin-right: 0;
   }
 
