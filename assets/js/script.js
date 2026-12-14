@@ -128,7 +128,7 @@ const translations = {
     land2Title: "व्यावसायिक प्लट", land2Text: "कार्यालय, पसल वा अन्य व्यवसायका लागि राम्रो स्थान र पहुँच।",
     houseTitle: "आधुनिक आवास", houseText: "सबल संरचना, सुखद वातावरण र सुविधाजनक पहुँच भएको घर।",
     ctaKicker: "जग्गा वा घर छान्न सहयोग चाहिन्छ?", ctaTitle: "आज नै विशेषज्ञसँग कुरा गर्नुहोस्",
-    proprietor: "प्रोपाइटर", officeContact: "कार्यालय सम्पर्क", contactInfo: "सम्पर्क विवरण",
+    proprietor: "प्रो. तरनाथ प्रसाई", officeContact: "कार्यालय सम्पर्क", contactInfo: "सम्पर्क विवरण",
     fullAddress: "प्रसाई कम्प्लेक्स, क्याम्पस रोड, सुरुङ्गा बजार, कन्काई नगरपालिका वडा नं. ३",
     officeName: "कार्यालय सम्पर्क: देग्राज पाठक", footerText: "कन्काई नगरपालिका र आसपास क्षेत्रका लागि जग्गा तथा आवासको विश्वसनीय सेवा।",
     trustLocal: "स्थानीय सेवा", trustProjects: "सफल परियोजना", trustSupport: "सहायता उपलब्ध",
@@ -203,7 +203,7 @@ const translations = {
     land2Title: "Commercial Plot", land2Text: "A convenient location for an office, shop or other business.",
     houseTitle: "Modern House", houseText: "A strong structure in a comfortable setting with convenient access.",
     ctaKicker: "Need help choosing land or a house?", ctaTitle: "Talk to an expert today",
-    proprietor: "Proprietor", officeContact: "Office Contact", contactInfo: "Contact Information",
+    proprietor: "Pro. Taranath Prasai", officeContact: "Office Contact", contactInfo: "Contact Information",
     fullAddress: "Prasai Complex, Campus Road, Surunga Bazaar, Ward 3, Kankai Municipality",
     officeName: "Office contact: Degraj Pathak", footerText: "Reliable land and housing services in Kankai Municipality and nearby areas.",
     trustLocal: "Local service", trustProjects: "Successful projects", trustSupport: "7-day support",
@@ -583,7 +583,7 @@ bookingForm.addEventListener("submit", function (event) {
     "आवश्यकता: " + formData.get("interest"),
     "सन्देश: " + (formData.get("message") || "उल्लेख गरिएको छैन")
   ].join("\n");
-  window.open("https://wa.me/9779814860470?text=" + encodeURIComponent(message), "_blank", "noopener");
+  window.open("https://wa.me/9779814960470?text=" + encodeURIComponent(message), "_blank", "noopener");
 });
 
 const backToTop = document.querySelector("[data-back-to-top]");
