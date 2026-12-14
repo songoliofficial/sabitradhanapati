@@ -507,10 +507,24 @@ button, a { transition: var(--transition); }
 
 .about-banner .abs-img {
   position: absolute;
-  bottom: 100px;
-  left: 15px;
-  width: 50%;
+  bottom: 22px;
+  left: 18px;
+  width: 48%;
   border-radius: 4px;
+}
+
+.about-banner > img:first-child {
+  height: 500px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: hsl(210, 100%, 97%);
+  padding: 18px;
+}
+
+.about-banner .abs-img {
+  height: 170px;
+  object-fit: cover;
 }
 
 .about .section-subtitle { margin-inline: 0; }
@@ -2827,6 +2841,37 @@ body { color: hsl(222, 30%, 18%); }
   font-size: 13px;
 }
 
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.footer-social a {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsla(0, 0%, 100%, .14);
+  border-radius: 50%;
+  color: var(--white);
+  background: hsla(0, 0%, 100%, .06);
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  background: var(--yellow-green);
+  border-color: var(--yellow-green);
+  color: var(--prussian-blue);
+  transform: translateY(-2px);
+}
+
+.footer-social ion-icon {
+  font-size: 18px;
+}
+
 .footer-links h3,
 .footer-contact h3 {
   min-height: 24px;
@@ -3533,6 +3578,14 @@ body { color: hsl(222, 30%, 18%); }
 .area-card { position: relative; min-height: 280px; overflow: hidden; border-radius: 16px; background: hsl(210, 78%, 22%); }
 .area-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
 .area-card:hover img { transform: scale(1.05); }
+.property-card .card-banner img,
+.area-card img,
+.dialog-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .area-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, hsla(210, 78%, 12%, .9)); }
 .area-card-overlay { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; display: grid; gap: 5px; color: var(--white); }
 .area-card-overlay span { color: hsl(89, 72%, 72%); font-size: 12px; font-weight: 700; }
@@ -3661,6 +3714,66 @@ body {
 
 .hero-badge {
   animation: badgeFloat 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+.hero-banner {
+  width: 100%;
+  max-width: 520px;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 520px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+@media (min-width: 992px) {
+  .hero .container {
+    grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  }
+
+  .hero-banner {
+    max-width: 500px;
+    min-height: 500px;
+  }
+
+  .hero-banner img {
+    height: 500px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-banner {
+    max-width: 440px;
+    min-height: 400px;
+  }
+
+  .hero-banner img {
+    height: 400px;
+  }
+}
+
+@media (max-width: 575px) {
+  .hero-banner {
+    max-width: 320px;
+    min-height: 310px;
+  }
+
+  .hero-banner img {
+    height: 310px;
+  }
+
+  .hero-badge {
+    right: 10px;
+    bottom: 10px;
+  }
 }
 
 @keyframes badgeFloat {
