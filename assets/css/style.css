@@ -1824,6 +1824,16 @@ body { color: hsl(222, 30%, 18%); }
 .hero-trust div:last-child { border-right: 0; }
 .hero-trust strong { color: var(--prussian-blue); font-size: 17px; }
 .hero-trust span { color: var(--cadet); font-size: 11px; margin-top: 2px; }
+.hero-excellence {
+  margin-top: 17px;
+  padding-left: 12px;
+  border-left: 2px solid hsl(145, 55%, 38%);
+  color: var(--prussian-blue);
+  font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
 
 .quick-search { position: relative; z-index: 3; margin-top: -34px; }
 .quick-search-form { display: grid; grid-template-columns: repeat(2, 1fr) auto; align-items: end; gap: 12px; background: var(--white); padding: 14px; border-radius: 14px; box-shadow: 0 18px 50px hsla(210, 78%, 22%, .14); border: 1px solid hsla(210, 78%, 22%, .07); }
